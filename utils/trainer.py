@@ -16,7 +16,7 @@ from utils.checkpoint import CheckpointManager
 from utils.device import get_device
 from utils.early_stopping import EarlyStopping
 from utils.metrics import MetricTracker
-from utils import get_model_gflops, get_model_parameters
+from utils.model_utils import get_model_gflops, get_model_parameters
 
 logger = logging.getLogger(__name__)
 
@@ -425,19 +425,8 @@ class Trainer:
         Returns:
             dict[str, list[float]]: A dictionary containing the training history of metrics across epochs
         """
-        if force_retrain:
-            self._reset_training_state()
-            start_epoch = 1
-            if self.checkpoint_manager is not None:
-                self.checkpoint_manager.last_checkpoint_path.unlink(missing_ok=True)
-                self.checkpoint_manager.best_checkpoint_path.unlink(missing_ok=True)
-                (self.checkpoint_manager.checkpoint_dir / "history.json").unlink(missing_ok=True)
-        else:
-            start_epoch, training_complete = self._restore_training_state(epochs, start_epoch)
-            if training_complete:
-                logger.info("Training already completed. Restoring history without retraining.")
-                return self.history
-
+        # Compute GFLOPs first so that metadata.json is complete even when a finished
+        # run is restored from disk below (the constructor writes it with 0 GFLOPs).
         if self.model_gflops == 0.0:
             try:
                 # Gets the first batch from the train_loader to extract a sample tensor
@@ -456,6 +445,19 @@ class Trainer:
                     self._save_metadata_json()
             except Exception as e:
                 logger.warning(f"Could not automatically compute GFLOPs from train_loader: {e}")
+
+        if force_retrain:
+            self._reset_training_state()
+            start_epoch = 1
+            if self.checkpoint_manager is not None:
+                self.checkpoint_manager.last_checkpoint_path.unlink(missing_ok=True)
+                self.checkpoint_manager.best_checkpoint_path.unlink(missing_ok=True)
+                (self.checkpoint_manager.checkpoint_dir / "history.json").unlink(missing_ok=True)
+        else:
+            start_epoch, training_complete = self._restore_training_state(epochs, start_epoch)
+            if training_complete:
+                logger.info("Training already completed. Restoring history without retraining.")
+                return self.history
 
         logger.info(f"Starting model training on device '{self.device}' for {epochs - start_epoch + 1} epochs.")
 

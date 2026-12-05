@@ -28,7 +28,8 @@ from .metrics import (
     calculate_rmse,
     calculate_roc_auc,
 )
-from utils.model_utils import get_model_gflops, get_model_parameters
+from .model_utils import get_model_gflops, get_model_parameters
+from .paths import DATA_DIR, REPO_ROOT
 from .trainer import Trainer
 from .visualization import (
     plot_confusion_matrix,
@@ -104,4 +105,7 @@ __all__ = [
     # Model Utilities
     "get_model_parameters",
     "get_model_gflops",
+    # Paths
+    "DATA_DIR",
+    "REPO_ROOT",
 ]

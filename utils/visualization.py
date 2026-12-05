@@ -1038,7 +1038,7 @@ def plot_model_comparison(
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=figsize)
     formatter = ticker.FuncFormatter(_format_scale)
 
-    # Subplot 1: Métricas vs Parâmetros
+    # Subplot 1: metric vs. number of parameters
     ax1.scatter(params, metric_vals, color="darkorange", s=100, alpha=0.8, edgecolor="k")
     for i, name in enumerate(names):
         ax1.annotate(name, (params[i], metric_vals[i]), xytext=(5, 5), textcoords="offset points")
@@ -1048,7 +1048,7 @@ def plot_model_comparison(
     ax1.xaxis.set_major_formatter(formatter)
     ax1.grid(True, linestyle="--", alpha=0.5)
 
-    # Subplot 2: Métricas vs GFLOPs
+    # Subplot 2: metric vs. GFLOPs
     ax2.scatter(gflops, metric_vals, color="mediumseagreen", s=100, alpha=0.8, edgecolor="k")
     for i, name in enumerate(names):
         ax2.annotate(name, (gflops[i], metric_vals[i]), xytext=(5, 5), textcoords="offset points")
