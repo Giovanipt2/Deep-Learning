@@ -1,25 +1,35 @@
 [project]
-name = "notebooks"
-version = "0.1.0"
-description = "Add your description here"
+name = "deep-learning-coursework"
+version = "1.0.0"
+description = "Deep learning coursework at IMT Mines Alès: MLPs, CNNs, transfer learning and RNNs with NumPy, PyTorch and Hugging Face."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "datasets>=5.1.0",
-    "future>=1.0.0",
     "ipykernel>=7.3.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.3",
     "pandas>=3.0.6",
-    "pip>=26.2.1",
     "requests>=2.34.2",
     "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
     "tensorboard>=2.21.0",
     "torch>=2.14.0",
     "torchinfo>=1.8.0",
-    "torchsummary>=1.5.1",
     "torchvision>=0.29.0",
     "tqdm>=4.70.1",
     "transformers>=5.19.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["utils"]
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "nbconvert>=7.17.2",
 ]
