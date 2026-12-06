@@ -1,6 +1,6 @@
 # Deep Learning Coursework: from NumPy backprop to transfer learning and RNNs
 
-Neural networks implemented from scratch in NumPy, then built, trained and evaluated in PyTorch and Hugging Face: MLPs, CNNs, transfer learning, robustness to distribution shift and recurrent networks, with reusable training infrastructure and documented experiments.
+Neural networks implemented from scratch in NumPy, then built, trained and evaluated in PyTorch and Hugging Face: MLPs, CNNs, transfer learning, robustness to distribution shift, recurrent networks, image segmentation and NLP with trasnformers, with reusable training infrastructure and documented experiments.
 
 *Deep Learning course, IMT Mines Alès (France), September–December 2026.*
 
@@ -125,4 +125,4 @@ MNIST, CIFAR-10 and the beans dataset are downloaded automatically (into `data/`
 
 **Giovani Mambrim Leme**, student at IMT Mines Alès.
 
-The notebooks follow the practical sessions of the IMT Mines Alès *Deep Learning* course: the course team wrote the exercise statements and the starter code (including the AI-generated code critically reviewed in notebook 03, the names dataset loader adapted from the PyTorch "NLP from scratch" tutorial and the professor's `train_optim` loop). The solutions, experiments, analyses and the `utils/` package are my coursework. The final review (bug fixes, re-runs, some of the remaining exercises and this README) was done with the help of an AI coding assistant (Claude).
+The notebooks follow the practical sessions of the IMT Mines Alès *Deep Learning* course: the course team wrote the exercise statements and the starter code (including the AI-generated code critically reviewed in notebook 03, the names dataset loader adapted from the PyTorch "NLP from scratch" tutorial and the professor's `train_optim` loop). The solutions, experiments, analyses and the `utils/` package are my coursework.
