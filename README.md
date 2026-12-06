@@ -22,6 +22,8 @@ Neural networks implemented from scratch in NumPy, then built, trained and evalu
 | 03 | [Transfer learning with Hugging Face](03-transfer-learning-huggingface/resnet_transfer_learning_beans.ipynb) | Inference pipelines, linear probing vs. fine-tuning vs. scratch, distribution shift | `transformers`, `datasets`, ResNet-18/50/101 |
 | 04 | [Character-level RNNs](04-rnn-name-classification/char_rnn_name_classification.ipynb) | Name → language classification, RNN vs. GRU vs. LSTM | PyTorch `nn.RNN/GRU/LSTM`, macro accuracy |
 | 05 | [PyTorch recap](05-pytorch-recap/pytorch_recap.ipynb) | Training loops, `Dataset`/`DataLoader`, checkpoints, schedulers, freezing | AdamW, StepLR, gradient clipping |
+| 06 | [U-Net](06-unet-segmentation) *(in progress)* | Image segmentation: implementing U-Net from the original paper | PyTorch, encoder–decoder, skip connections |
+| 07 | [NLP with Transformers](07-nlp-transformers) *(in progress)* | Encoder-only Transformer from scratch, then Hugging Face for NLP tasks | PyTorch, self-attention, `transformers` |
 
 ## Projects
 
@@ -80,6 +82,12 @@ The fine-tuned model is unaffected by mild noise but falls to 56 % at noise σ =
 ### 05 · PyTorch recap
 Short exercises covering training loops, mini-batching with validation, TensorBoard, custom `Dataset`s, saving/resuming checkpoints, model composition, residual blocks, CNN shape and parameter counting, AdamW + StepLR + gradient clipping, and head-only training of a frozen ResNet-18.
 
+### 06 · U-Net for image segmentation *(in progress)*
+Reading the original U-Net paper ([Ronneberger et al., 2015](https://arxiv.org/abs/1505.04597)), implementing its encoder–decoder with skip connections in PyTorch from the specification, and training it on a segmentation use case. Results will be added when the activity is finished.
+
+### 07 · NLP with Transformers *(in progress)*
+Building an encoder-only (BERT-like) Transformer from scratch: token and position embeddings, BERT and Llama feed-forward blocks, self-attention and masked multi-head attention checked against PyTorch's fused `scaled_dot_product_attention`; then applying Hugging Face `transformers` to NLP tasks. Results will be added when the activity is finished.
+
 ## Tech stack
 
 Python 3.12 · PyTorch 2.14 · torchvision · Hugging Face `transformers` and `datasets` · NumPy · pandas · scikit-learn · Matplotlib/seaborn · TensorBoard · torchinfo · Jupyter · uv. Experiments were run on an Apple-silicon GPU (MPS); the code also runs on CUDA or CPU.
@@ -104,6 +112,8 @@ MNIST, CIFAR-10 and the beans dataset are downloaded automatically (into `data/`
 ├── 03-transfer-learning-huggingface/  # HF pipelines, fine-tuning regimes, robustness
 ├── 04-rnn-name-classification/        # RNN / GRU / LSTM name classifier
 ├── 05-pytorch-recap/                  # PyTorch recap exercises
+├── 06-unet-segmentation/              # U-Net (in progress)
+├── 07-nlp-transformers/               # Transformers for NLP (in progress)
 │   └── figures/                       # (in each folder) plots referenced above
 ├── utils/                             # trainer, checkpoints, early stopping, metrics, plots
 ├── data/                              # datasets (git-ignored, downloaded on demand)
